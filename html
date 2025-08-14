@@ -1,0 +1,52 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Text Heart</title>
+  <style>
+    body {
+      background: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+    .container {
+      position: relative;
+      width: 300px;
+      height: 300px;
+    }
+    .text {
+      position: absolute;
+      color: pink;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      white-space: nowrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="heartContainer"></div>
+
+  <script>
+    const container = document.getElementById('heartContainer');
+    const text = "I Love Nanaw";
+
+    for (let t = 0; t < Math.PI * 2; t += 0.15) {
+      const x = 16 * Math.pow(Math.sin(t), 3);
+      const y = 13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t);
+
+      const div = document.createElement('div');
+      div.className = 'text';
+      div.textContent = text;
+      div.style.left = `150 + x * 9px`;
+      div.style.top = `{150 - y * 9}px`;
+container.appendChild(div);
+    }
+  </script>
+</body>
+</html>
+```
